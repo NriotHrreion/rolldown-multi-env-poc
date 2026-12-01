@@ -5,12 +5,14 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "build:dev": "node scripts/build.mjs development",
-    "build:staging": "node scripts/build.mjs staging",
-    "build:prod": "node scripts/build.mjs production"
+    "build": "rolldown -c",
+    "build:dev": "cross-env BUILD_MODE=development rolldown -c",
+    "build:staging": "cross-env BUILD_MODE=staging rolldown -c",
+    "build:prod": "cross-env BUILD_MODE=production rolldown -c"
   },
   "devDependencies": {
+    "cross-env": "^10.1.0",
+    "dotenv": "^18.0.10",
     "rolldown": "latest"
   }
 }

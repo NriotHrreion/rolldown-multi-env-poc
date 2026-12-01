@@ -27,8 +27,7 @@ This PoC serves as a baseline and testbed to:
 │   ├── env.js            # Module reading `import.meta.env.*` (env-affected)
 │   ├── debug-tools.js    # Kept in dev/staging, tree-shaken away in production
 │   └── utils.js          # Pure module independent of `.env` (cache reuse candidate)
-└── scripts/
-    └── build.mjs         # Baseline: traditional N separate `rolldown()` builds
+└── rolldown.config.mjs   # Baseline: config array triggering N separate Rolldown builds
 ```
 
 ## Quick Start
@@ -36,7 +35,7 @@ This PoC serves as a baseline and testbed to:
 ```bash
 pnpm install
 
-# Build all 3 environments (development, staging, production)
+# Build all 3 environments (development, staging, production) via `rolldown -c`
 pnpm run build
 
 # Build a single environment
