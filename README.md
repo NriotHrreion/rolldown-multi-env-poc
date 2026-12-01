@@ -23,12 +23,18 @@ This PoC serves as a baseline and testbed to:
 ├── .env.staging          # VITE_DEBUG=true,  staging API
 ├── .env.production       # VITE_DEBUG=false, production API
 ├── src/
-│   ├── main.js           # Entry with `if (isDebug)` branch for tree-shaking verification
-│   ├── env.js            # Module reading `import.meta.env.*` (env-affected)
-│   ├── debug-tools.js    # Kept in dev/staging, tree-shaken away in production
-│   └── utils.js          # Pure module independent of `.env` (cache reuse candidate)
-└── rolldown.config.mjs   # Baseline: config array triggering N separate Rolldown builds
+│   ├── main.js                # Entry with `if (isDebug)` branch for tree-shaking verification
+│   ├── env.js                 # Module reading `import.meta.env.*` (env-affected)
+│   ├── debug-tools.js         # Kept in dev/staging, tree-shaken away in production
+│   └── utils.js               # Pure module independent of `.env` (cache reuse candidate)
+├── rolldown.config.mjs        # 1. Baseline: config array triggering N separate Rolldown builds
+└── rolldown.poc.config.mjs    # 2. Proposed (mockup): single config with `experimental.variants`
 ```
+
+## Approaches
+
+1. **Traditional (`rolldown.config.mjs`)** — Exports an array of N independent configs (`defineConfig([...])`). Each mode runs a full `ScanStage` → `LinkStage` → `GenerateStage` from scratch with no shared module graph cache.
+2. **Proposed (`rolldown.poc.config.mjs`)** — *(Mockup, not yet implemented in Rolldown)* Exports a single config with `experimental.variants`. Mode #1 populates an in-memory `ScanStageCache` and tracks `define`-affected modules; modes #2..N reuse the cache and run `ScanMode::Partial` only on those affected modules before running their own `LinkStage` + `GenerateStage`.
 
 ## Quick Start
 
